@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Agency</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Nav */
+        nav {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(168,85,247,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #888;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(168,85,247,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #a0a0a0;
+            border: 1px solid #333;
+            margin-left: 12px;
+        }
+
+        .btn-outline:hover {
+            border-color: #a855f7;
+            color: #fff;
+        }
+
+        /* Services */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            color: #666;
+            font-size: 16px;
+            max-width: 500px;
+            margin-bottom: 60px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: #12121a;
+            border: 1px solid #1e1e2a;
+            border-radius: 16px;
+            padding: 40px 32px;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: #a855f7;
+            transform: translateY(-4px);
+        }
+
+        .service-card .icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stat h2 {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat p {
+            color: #888;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        /* Portfolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            background: #12121a;
+            border: 1px solid #1e1e2a;
+            border-radius: 12px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #555;
+            transition: all 0.3s;
+        }
+
+        .portfolio-item:hover {
+            border-color: #a855f7;
+        }
+
+        /* Contact / Form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #aaa;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: #12121a;
+            border: 1px solid #1e1e2a;
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #a855f7;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .form-group .btn {
+            width: 100%;
+        }
+
+        .contact-info {
+            padding-top: 8px;
+        }
+
+        .contact-info h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .contact-info p {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .contact-info .detail {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .contact-info .detail span {
+            font-size: 18px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid #1e1e2a;
+            padding: 32px 0;
+            text-align: center;
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 80px 0 60px;
+            }
+
+            .hero .btn-outline {
+                margin-left: 0;
+                margin-top: 12px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">Nova</div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <section class="hero">
+            <h1>We build <span>digital brands</span><br>that actually matter</h1>
+            <p>Full-service creative agency helping startups and businesses stand out with bold design and strategy.</p>
+            <div>
+                <a href="#contact" class="btn btn-primary">Get in touch</a>
+                <a href="#work" class="btn btn-outline">See our work</a>
+            </div>
+        </section>
+
+        <section id="services" class="section">
+            <h2 class="section-title">What we do</h2>
+            <p class="section-sub">From strategy to execution — we handle the full lifecycle of your digital presence.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon">🎨</div>
+                    <h3>Design</h3>
+                    <p>UI/UX, branding, and visual identity that makes your audience stop scrolling.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">⚡</div>
+                    <h3>Development</h3>
+                    <p>Fast, scalable web apps built with modern tech that ships in weeks, not months.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">📈</div>
+                    <h3>Strategy</h3>
+                    <p>Data-driven marketing and growth strategy tailored to your business goals.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="stats-grid">
+                <div class="stat">
+                    <h2>50+</h2>
+                    <p>Projects delivered</p>
+                </div>
+                <div class="stat">
+                    <h2>12</h2>
+                    <p>Team members</p>
+                </div>
+                <div class="stat">
+                    <h2>4.9</h2>
+                    <p>Client rating</p>
+                </div>
+                <div class="stat">
+                    <h2>3yr</h2>
+                    <p>In business</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="section">
+            <h2 class="section-title">Recent work</h2>
+            <p class="section-sub">A few things we've built that we're proud of.</p>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">Project 01</div>
+                <div class="portfolio-item">Project 02</div>
+                <div class="portfolio-item">Project 03</div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2 class="section-title">Let's talk</h2>
+            <p class="section-sub">Have a project in mind? Drop us a message and we'll get back within 24 hours.</p>
+            <div class="contact-grid">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Tell us about your project..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">Send message</button>
+                    </div>
+                </form>
+                <div class="contact-info">
+                    <h3>Get in touch</h3>
+                    <p>Whether you have a question or want to start a project, we'd love to hear from you.</p>
+                    <div class="detail">
+                        <span>📧</span> hello@nova.agency
+                    </div>
+                    <div class="detail">
+                        <span>📞</span> +1 (555) 123-4567
+                    </div>
+                    <div class="detail">
+                        <span>📍</span> San Francisco, CA
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 Nova Agency. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Thanks for reaching out! We\'ll get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
